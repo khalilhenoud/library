@@ -72,6 +72,10 @@ LIBRARY_API
 int32_t
 get_performance_counter(uint64_t *counter);
 
+LIBRARY_API
+uint64_t
+get_relative_epoch_ms(void);
+
 ////////////////////////////////////////////////////////////////////////////////
 LIBRARY_API
 int32_t

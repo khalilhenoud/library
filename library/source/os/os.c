@@ -15,6 +15,9 @@
 #endif
 #include <library/os/os.h>
 
+// difference between january 1 1601 and january 1 2000, in 100 ns intervals
+#define EPOCH_DIFF 125911584000000000ULL
+
 
 int32_t
 get_screen_width()
@@ -57,6 +60,18 @@ int32_t
 get_performance_counter(uint64_t *counter)
 {
   return QueryPerformanceCounter((LARGE_INTEGER*)counter);
+}
+
+uint64_t
+get_relative_epoch_ms(void)
+{
+  FILETIME ft;
+  GetSystemTimeAsFileTime(&ft);
+
+  {
+    uint64_t ticks = ((uint64_t)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
+    return (ticks - EPOCH_DIFF) / 10000ULL;
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////

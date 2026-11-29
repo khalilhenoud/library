@@ -60,7 +60,8 @@ typedef const char* (*fn_get_dir_t)(void);
 typedef loader_t (*fn_get_loader_t)(void);
 typedef deloader_t (*fn_get_deloader_t)(void);
 typedef uint32_t (*fn_type_asset_count_t)(const void *src);
-typedef void (*fn_type_get_assets_t)(const void *src, const asset_ref_t *refs[]);
+typedef void (*fn_type_get_assets_t)(
+  const void *src, const asset_ref_t *refs[]);
 typedef uint32_t (*fn_is_asset_type_t)(void);
 typedef uint32_t (*fn_is_indexed_t)(void);
 
@@ -206,6 +207,12 @@ associate_alias(const type_id_t registered, const type_id_t alias);
 LIBRARY_API
 vtable_t *
 get_vtable(const type_id_t type);
+
+// NOTE: 10 bits unique key. guaranteed to be unique when generated after type
+// registration has closed.
+LIBRARY_API
+uint32_t
+get_unique_shifted_key(const type_id_t type);
 
 inline
 container_elem_data_t
