@@ -10,6 +10,7 @@ add_library(${PROJECT_NAME} SHARED
       ./source/filesystem/io.c
       ./source/filesystem/filesystem.c
       ./source/framerate_controller/framerate_controller.c
+      ./source/objectid/generator.c
       ./source/os/os.c
       ./source/memory/memory.c
       ./source/streams/binary_stream.c
